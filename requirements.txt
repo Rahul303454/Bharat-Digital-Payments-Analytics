@@ -1,0 +1,8 @@
+# Minimal Python analytics dependencies for Bharat Digital Payments Analytics
+pandas
+numpy
+openpyxl
+notebook
+ipykernel
+matplotlib
+

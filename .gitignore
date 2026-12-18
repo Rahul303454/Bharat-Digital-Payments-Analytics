@@ -1,0 +1,49 @@
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python cache & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+build/
+dist/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+
+# Environment variables & secret credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.*
+
+# Temporary files, office lock files & logs
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+~$*
+.DS_Store
+Thumbs.db
+
+# Generated SQLite database files
+data/database/*.db
+data/database/*.sqlite
+data/database/*.sqlite3
+*.db
+*.sqlite
+*.sqlite3
+
+# Raw datasets (preserved locally and excluded from Git tracking)
+data/raw/
+
