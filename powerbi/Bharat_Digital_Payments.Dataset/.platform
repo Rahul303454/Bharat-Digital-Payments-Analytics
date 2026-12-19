@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Bharat_Digital_Payments"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "b91a4b5d-60f2-4a2b-8d5c-019283746501"
+  }
+}

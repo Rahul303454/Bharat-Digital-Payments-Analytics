@@ -1,0 +1,3511 @@
+{
+  "compatibilityLevel": 1606,
+  "model": {
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      },
+      {
+        "name": "PBI_ProTooling",
+        "value": "[\"DevMode\"]"
+      },
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"DimDate\",\"DimMetric\",\"DimInfraSnapshot\",\"FactMonthlyPayments\",\"FactFrauds\",\"FactInfrastructure\",\"FactNpciUpi\",\"FactUpiReconciliation\",\"RefRbiFyPaymentSystems\",\"_Measures\"]"
+      }
+    ],
+    "culture": "en-US",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "expressions": [
+      {
+        "name": "DataModelDir",
+        "description": "Folder path containing exported Power BI CSVs (powerbi/data_model). Update via Home -> Transform data -> Edit parameters after cloning.",
+        "kind": "m",
+        "expression": "\"C:\\path\\to\\Bharat-Digital-Payments-Analytics\\powerbi\\data_model\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]",
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navigation"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Text"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "DimDate_to_FactMonthlyPayments",
+        "fromColumn": "report_month",
+        "fromTable": "FactMonthlyPayments",
+        "toColumn": "Date",
+        "toTable": "DimDate"
+      },
+      {
+        "name": "DimMetric_to_FactMonthlyPayments",
+        "fromColumn": "metric_code",
+        "fromTable": "FactMonthlyPayments",
+        "toColumn": "metric_code",
+        "toTable": "DimMetric"
+      },
+      {
+        "name": "DimDate_to_FactFrauds",
+        "fromColumn": "report_month",
+        "fromTable": "FactFrauds",
+        "toColumn": "Date",
+        "toTable": "DimDate"
+      },
+      {
+        "name": "DimDate_to_FactNpciUpi",
+        "fromColumn": "report_month",
+        "fromTable": "FactNpciUpi",
+        "toColumn": "Date",
+        "toTable": "DimDate"
+      },
+      {
+        "name": "DimDate_to_FactUpiReconciliation",
+        "fromColumn": "report_month",
+        "fromTable": "FactUpiReconciliation",
+        "toColumn": "Date",
+        "toTable": "DimDate"
+      },
+      {
+        "name": "DimInfraSnapshot_to_FactInfrastructure",
+        "fromColumn": "snapshot_label",
+        "fromTable": "FactInfrastructure",
+        "toColumn": "snapshot_label",
+        "toTable": "DimInfraSnapshot"
+      },
+      {
+        "name": "DimDate_to_FactInfrastructure_Inactive",
+        "fromColumn": "snapshot_date",
+        "fromTable": "FactInfrastructure",
+        "isActive": false,
+        "toColumn": "Date",
+        "toTable": "DimDate"
+      }
+    ],
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "DimDate",
+        "columns": [
+          {
+            "name": "Date",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataCategory": "PaddedDateTableDates",
+            "dataType": "dateTime",
+            "formatString": "yyyy-MM-dd",
+            "isKey": true,
+            "lineageTag": "badcc409-788b-498f-9167-c5d747e24e73",
+            "sourceColumn": "Date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "MonthStart",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "MMM yyyy",
+            "lineageTag": "8dbea7c6-af96-4c3e-b12d-8bac654150db",
+            "sourceColumn": "MonthStart",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "MonthSort",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "b9ff6b28-636d-486c-989d-c8647fb73be2",
+            "sourceColumn": "MonthSort",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "MonthLabel",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "1ea12b6b-498b-4abe-83ee-48e5c5874490",
+            "sortByColumn": "MonthSort",
+            "sourceColumn": "MonthLabel",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "CalendarYear",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "17b46f2e-473c-4044-b865-ed9736eb2801",
+            "sourceColumn": "CalendarYear",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "CalendarMonthNum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "c46cb2b0-62f8-4aa6-8786-850867e9d741",
+            "sourceColumn": "CalendarMonthNum",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "FiscalYearSort",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "5b29fa1e-7dcf-4bbe-a54d-f0781b7da37c",
+            "sourceColumn": "FiscalYearSort",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "FiscalYear",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "30718139-96d7-4e15-891d-058caa907d6f",
+            "sortByColumn": "FiscalYearSort",
+            "sourceColumn": "FiscalYear",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "IsMonthStart",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "boolean",
+            "lineageTag": "efcf72a6-d16c-4d47-944d-2e7484d570a7",
+            "sourceColumn": "IsMonthStart",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "IsCompletePaymentFY",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "boolean",
+            "lineageTag": "995ab429-ef8b-4133-b582-ddd1688fd3be",
+            "sourceColumn": "IsCompletePaymentFY",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "IsCompleteFraudFY",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "boolean",
+            "lineageTag": "114e4779-c2c8-4cf6-ad06-07f930492604",
+            "sourceColumn": "IsCompleteFraudFY",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "PaymentFYStatus",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "8a161392-7890-4f22-91be-611a02489830",
+            "sourceColumn": "PaymentFYStatus",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "FraudFYStatus",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "8691dc5a-0af4-4a2e-848b-9a6b7433ae2c",
+            "sourceColumn": "FraudFYStatus",
+            "summarizeBy": "none"
+          }
+        ],
+        "dataCategory": "Time",
+        "lineageTag": "eea1ef64-59b3-40ec-8e2a-eae8a156fa3c",
+        "partitions": [
+          {
+            "name": "DimDate",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    StartDate = #date(2019, 11, 1),",
+                "    EndDate = #date(2026, 10, 31),",
+                "    DayCount = Duration.Days(EndDate - StartDate) + 1,",
+                "    DateList = List.Dates(StartDate, DayCount, #duration(1, 0, 0, 0)),",
+                "    BaseTable = Table.FromList(DateList, Splitter.SplitByNothing(), {\"Date\"}, null, ExtraValues.Error),",
+                "    TypedDate = Table.TransformColumnTypes(BaseTable, {{\"Date\", type date}}),",
+                "    AddMonthStart = Table.AddColumn(TypedDate, \"MonthStart\", each Date.StartOfMonth([Date]), type date),",
+                "    AddMonthSort = Table.AddColumn(AddMonthStart, \"MonthSort\", each Date.Year([Date]) * 100 + Date.Month([Date]), Int64.Type),",
+                "    AddMonthLabel = Table.AddColumn(AddMonthSort, \"MonthLabel\", each Date.ToText([Date], \"MMM yyyy\", \"en-US\"), type text),",
+                "    AddCalYear = Table.AddColumn(AddMonthLabel, \"CalendarYear\", each Date.Year([Date]), Int64.Type),",
+                "    AddCalMonth = Table.AddColumn(AddCalYear, \"CalendarMonthNum\", each Date.Month([Date]), Int64.Type),",
+                "    AddFySort = Table.AddColumn(AddCalMonth, \"FiscalYearSort\", each if Date.Month([Date]) >= 4 then Date.Year([Date]) else Date.Year([Date]) - 1, Int64.Type),",
+                "    AddFy = Table.AddColumn(AddFySort, \"FiscalYear\", each \"FY \" & Text.From([FiscalYearSort]) & \"-\" & Text.End(Text.From([FiscalYearSort] + 1), 2), type text),",
+                "    AddIsMonthStart = Table.AddColumn(AddFy, \"IsMonthStart\", each [Date] = [MonthStart], type logical),",
+                "    AddIsCompletePayFY = Table.AddColumn(AddIsMonthStart, \"IsCompletePaymentFY\", each [FiscalYearSort] >= 2020 and [FiscalYearSort] <= 2025, type logical),",
+                "    AddIsCompleteFraudFY = Table.AddColumn(AddIsCompletePayFY, \"IsCompleteFraudFY\", each [FiscalYearSort] >= 2023 and [FiscalYearSort] <= 2025, type logical),",
+                "    AddPayFyStatus = Table.AddColumn(AddIsCompleteFraudFY, \"PaymentFYStatus\", each if [FiscalYearSort] >= 2020 and [FiscalYearSort] <= 2025 then \"Complete FY (12m)\" else if [FiscalYearSort] = 2019 then \"Partial FY (5m: Nov-Mar)\" else \"Partial YTD (7m: Apr-Oct)\", type text),",
+                "    AddFraudFyStatus = Table.AddColumn(AddPayFyStatus, \"FraudFYStatus\", each if [FiscalYearSort] >= 2023 and [FiscalYearSort] <= 2025 then \"Complete FY (12m)\" else if [FiscalYearSort] = 2022 then \"Partial FY (7m: Sep-Mar)\" else if [FiscalYearSort] = 2026 then \"Partial YTD (7m: Apr-Oct)\" else \"No Fraud Coverage\", type text)",
+                "in",
+                "    AddFraudFyStatus"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimMetric",
+        "columns": [
+          {
+            "name": "metric_code",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "isKey": true,
+            "lineageTag": "7bbfc01f-2f32-4006-b38b-51e906dcf012",
+            "sourceColumn": "metric_code",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "category",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "9935f670-e9eb-4dcb-bf71-042aaf88124b",
+            "sourceColumn": "category",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "instrument_name",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "a4770a42-244a-4a0e-9b6f-bc0c797cd9ff",
+            "sourceColumn": "instrument_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "rbi_source_part",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "d9110fff-b6cc-4955-8118-11df422bf217",
+            "sourceColumn": "rbi_source_part",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "rbi_item_code",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "38f73141-d2a2-4d11-b2f4-cd404ee4b498",
+            "sourceColumn": "rbi_item_code",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "has_rbi_equivalent",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "514eec62-63dd-48ee-96b9-91d116b6446d",
+            "sourceColumn": "has_rbi_equivalent",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_subtotal",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "06509c85-9d1b-47c3-87b4-00136948ea08",
+            "sourceColumn": "is_subtotal",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_subset",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "7fdeb231-0d2e-45c4-9481-eab7c55b88a2",
+            "sourceColumn": "is_subset",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_alias_duplicate",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "97cf75ce-d02d-495c-8680-6f4b873ebd3a",
+            "sourceColumn": "is_alias_duplicate",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_total_payments_leaf",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "boolean",
+            "lineageTag": "8e53cda0-5fa7-443f-bf15-7c335637dfa8",
+            "sourceColumn": "is_total_payments_leaf",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_part1_leaf",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "boolean",
+            "lineageTag": "95b4b2f4-da0c-4e48-afc6-cd1e0485deeb",
+            "sourceColumn": "is_part1_leaf",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "30d08b9b-ee37-43f8-b0c7-8663f8f85ee6",
+        "partitions": [
+          {
+            "name": "DimMetric",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(Text.TrimEnd(DataModelDir, \"\\\") & \"\\v_monthly_payments_extended.csv\"), [Delimiter=\",\", Columns=25, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Selected = Table.SelectColumns(Promoted, {\"metric_code\", \"category\", \"instrument_name\", \"rbi_item_code\", \"has_rbi_equivalent\", \"is_subtotal\", \"is_subset\", \"is_alias_duplicate\"}),",
+                "    DistinctMetrics = Table.Distinct(Selected, {\"metric_code\"}),",
+                "    Typed = Table.TransformColumnTypes(DistinctMetrics, {",
+                "        {\"metric_code\", type text},",
+                "        {\"category\", type text},",
+                "        {\"instrument_name\", type text},",
+                "        {\"rbi_item_code\", type text},",
+                "        {\"has_rbi_equivalent\", Int64.Type},",
+                "        {\"is_subtotal\", Int64.Type},",
+                "        {\"is_subset\", Int64.Type},",
+                "        {\"is_alias_duplicate\", Int64.Type}",
+                "    }),",
+                "    AddRbiPart = Table.AddColumn(Typed, \"rbi_source_part\", each",
+                "        if [rbi_item_code] = null or [rbi_item_code] = \"\" then \"Legacy CSV Only\"",
+                "        else if Text.StartsWith([rbi_item_code], \"A.\") or Text.StartsWith([rbi_item_code], \"B.\") or Text.StartsWith([rbi_item_code], \"TOTAL_\") then \"Part I\"",
+                "        else \"Part II\", type text),",
+                "    AddLeafFlag = Table.AddColumn(AddRbiPart, \"is_total_payments_leaf\", each",
+                "        [rbi_source_part] = \"Part I\" and [rbi_item_code] <> null and Text.StartsWith([rbi_item_code], \"B.\") and [is_subtotal] = 0 and [is_subset] = 0 and [is_alias_duplicate] = 0, type logical),",
+                "    AddPart1Leaf = Table.AddColumn(AddLeafFlag, \"is_part1_leaf\", each",
+                "        [rbi_source_part] = \"Part I\" and [is_subtotal] = 0 and [is_subset] = 0 and [is_alias_duplicate] = 0, type logical)",
+                "in",
+                "    AddPart1Leaf"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimInfraSnapshot",
+        "columns": [
+          {
+            "name": "snapshot_label",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "isKey": true,
+            "lineageTag": "b46d20a5-06aa-4187-8747-55a1627de709",
+            "sortByColumn": "snapshot_sort",
+            "sourceColumn": "snapshot_label",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "snapshot_date",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "yyyy-MM-dd",
+            "lineageTag": "21aa3fed-81a2-489c-a3b8-17f837acc0a4",
+            "sourceColumn": "snapshot_date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "period_type",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "62d24fc6-a2f2-48b1-9edc-014bb13e5864",
+            "sourceColumn": "period_type",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "snapshot_sort",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "2bc6a611-2c1a-4ff6-9a25-c23820f1fa00",
+            "sourceColumn": "snapshot_sort",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "snapshot_axis_label",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "1281fa48-b1ea-4f12-a4f8-184f4acd99b9",
+            "sortByColumn": "snapshot_sort",
+            "sourceColumn": "snapshot_axis_label",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "dbc17f1b-69cc-4efb-b711-990b6a733945",
+        "partitions": [
+          {
+            "name": "DimInfraSnapshot",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(Text.TrimEnd(DataModelDir, \"\\\") & \"\\v_rbi_latest_infrastructure.csv\"), [Delimiter=\",\", Columns=23, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Selected = Table.SelectColumns(Promoted, {\"snapshot_label\", \"snapshot_date\", \"period_type\"}),",
+                "    DistinctSnaps = Table.Distinct(Selected, {\"snapshot_label\"}),",
+                "    Typed = Table.TransformColumnTypes(DistinctSnaps, {",
+                "        {\"snapshot_label\", type text},",
+                "        {\"snapshot_date\", type date},",
+                "        {\"period_type\", type text}",
+                "    }),",
+                "    AddSort = Table.AddColumn(Typed, \"snapshot_sort\", each Date.Year([snapshot_date]) * 10000 + Date.Month([snapshot_date]) * 100 + Date.Day([snapshot_date]), Int64.Type),",
+                "    AddAxisLabel = Table.AddColumn(AddSort, \"snapshot_axis_label\", each Date.ToText([snapshot_date], \"yyyy-MM\", \"en-US\") & (if [period_type] = \"as_on_date\" then \" (As on)\" else \"\"), type text)",
+                "in",
+                "    AddAxisLabel"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "FactMonthlyPayments",
+        "columns": [
+          {
+            "name": "report_month",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "yyyy-MM-dd",
+            "lineageTag": "223f6293-f278-4bb7-8da0-fc212d822f36",
+            "sourceColumn": "report_month",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "fiscal_year",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "50e36754-9e93-4b1c-ac45-e2c89c328e33",
+            "sourceColumn": "fiscal_year",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "metric_code",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "d878a928-05ba-4151-a644-83462b0335a9",
+            "sourceColumn": "metric_code",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "category",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "a66c0d4a-4083-409c-9fb5-0bcefb53c4d5",
+            "sourceColumn": "category",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "instrument_name",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "75a4a190-e07b-4ff1-b73f-43c036fac1dc",
+            "sourceColumn": "instrument_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "source_part",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "1b607ddc-7b31-49fb-bacc-eedde1b34bda",
+            "sourceColumn": "source_part",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "rbi_item_code",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "ee671e59-cfd6-4e38-b3d7-c92bd96d54cf",
+            "sourceColumn": "rbi_item_code",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "has_rbi_equivalent",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "c39ff4bf-b5e3-4596-a392-7924c7c099e5",
+            "sourceColumn": "has_rbi_equivalent",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_subtotal",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "1c817284-65d7-4027-ada9-226abd87cd69",
+            "sourceColumn": "is_subtotal",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_subset",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "158829ae-2ce6-4c97-a8c2-6cc3a3909c8f",
+            "sourceColumn": "is_subset",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_alias_duplicate",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "5eb9bbf7-80e4-4e11-b055-776dbc0ec452",
+            "sourceColumn": "is_alias_duplicate",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "volume_lakh",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "double",
+            "formatString": "#,##0.00",
+            "lineageTag": "946dae63-d7f8-4dc5-9c74-67105b26995f",
+            "sourceColumn": "volume_lakh",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "volume_lakh_exact",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "d9ddc531-d930-40ee-9f87-514c359fcff2",
+            "sourceColumn": "volume_lakh_exact",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "value_crore",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "double",
+            "formatString": "#,##0.00",
+            "lineageTag": "f2516cec-9bb3-4809-861f-74cb403d669f",
+            "sourceColumn": "value_crore",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "value_crore_exact",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "89150053-2df6-48c5-8ca4-2e3e050eb5f0",
+            "sourceColumn": "value_crore_exact",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "volume_txns",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "#,##0",
+            "lineageTag": "9073bd3e-4e68-478d-b6b0-f7f73981187a",
+            "sourceColumn": "volume_txns",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "value_paise",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "#,##0",
+            "lineageTag": "38061ac6-6426-4e1c-98bb-920c651f832b",
+            "sourceColumn": "value_paise",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "derived_volume_txns",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "#,##0",
+            "lineageTag": "840332cb-d532-4a2f-bf0b-208c98284c3f",
+            "sourceColumn": "derived_volume_txns",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "derived_volume_lakh",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "double",
+            "formatString": "#,##0.00",
+            "lineageTag": "113d26b4-eb5b-4a49-9076-ac8bc59f9935",
+            "sourceColumn": "derived_volume_lakh",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_derived_value",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "568c063b-95c3-4152-b776-644c2be95e05",
+            "sourceColumn": "is_derived_value",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "derivation_note",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "c1d7bd75-a2ca-4369-aca5-377c8bd41c29",
+            "sourceColumn": "derivation_note",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "source_name",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "8a684dee-99e7-4ba2-8524-9c63207b4170",
+            "sourceColumn": "source_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "source_file",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "4a7677d3-af13-4841-98dc-456c4d8a28f3",
+            "sourceColumn": "source_file",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "report_release",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "808cdec0-92ce-4cb9-81a5-098babf417ea",
+            "sourceColumn": "report_release",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_provisional",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "6b3c047c-6c4d-49f9-b441-ece929d5a5bf",
+            "sourceColumn": "is_provisional",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ProvisionalStatus",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "3894055d-5ee1-4595-a766-6e7726bc4b3c",
+            "sourceColumn": "ProvisionalStatus",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "22cae926-868a-435f-b457-ccc235fe7477",
+        "partitions": [
+          {
+            "name": "FactMonthlyPayments",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(Text.TrimEnd(DataModelDir, \"\\\") & \"\\v_monthly_payments_extended.csv\"), [Delimiter=\",\", Columns=25, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {",
+                "        {\"report_month\", type date},",
+                "        {\"fiscal_year\", type text},",
+                "        {\"metric_code\", type text},",
+                "        {\"category\", type text},",
+                "        {\"instrument_name\", type text},",
+                "        {\"source_part\", type text},",
+                "        {\"rbi_item_code\", type text},",
+                "        {\"has_rbi_equivalent\", Int64.Type},",
+                "        {\"is_subtotal\", Int64.Type},",
+                "        {\"is_subset\", Int64.Type},",
+                "        {\"is_alias_duplicate\", Int64.Type},",
+                "        {\"volume_lakh\", type number},",
+                "        {\"volume_lakh_exact\", type text},",
+                "        {\"value_crore\", type number},",
+                "        {\"value_crore_exact\", type text},",
+                "        {\"volume_txns\", Int64.Type},",
+                "        {\"value_paise\", Int64.Type},",
+                "        {\"derived_volume_txns\", Int64.Type},",
+                "        {\"derived_volume_lakh\", type number},",
+                "        {\"is_derived_value\", Int64.Type},",
+                "        {\"derivation_note\", type text},",
+                "        {\"source_name\", type text},",
+                "        {\"source_file\", type text},",
+                "        {\"report_release\", type text},",
+                "        {\"is_provisional\", Int64.Type}",
+                "    }),",
+                "    AddProvStatus = Table.AddColumn(Typed, \"ProvisionalStatus\", each if [is_provisional] = 1 then \"Provisional (Aug-Oct 2026)\" else \"Finalized / CSV\", type text)",
+                "in",
+                "    AddProvStatus"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "FactFrauds",
+        "columns": [
+          {
+            "name": "report_release",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "fdef8dd9-ec0e-4ce1-986e-be75cb9e4ec0",
+            "sourceColumn": "report_release",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_latest_release",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "88388323-5bba-4830-91c4-d97961f00d56",
+            "sourceColumn": "is_latest_release",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_provisional",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "b81f3861-232c-4c75-a4dd-1172b36c5cb6",
+            "sourceColumn": "is_provisional",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "report_month",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "yyyy-MM-dd",
+            "lineageTag": "e72f34ff-5038-44c2-8aeb-f56496db5e86",
+            "sourceColumn": "report_month",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "fiscal_year",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "3c528490-a2d3-452b-8530-5a04f39cd24b",
+            "sourceColumn": "fiscal_year",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "raw_month_label",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "b0aa2a31-44fc-47cb-9612-d948c18a2b25",
+            "sourceColumn": "raw_month_label",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "month_label_corrected",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "d9e7d7d8-81a9-4add-9319-4605d6e0575c",
+            "sourceColumn": "month_label_corrected",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "label_was_corrected",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "6c2615ed-1d7c-4ff8-94bd-30ac1836e378",
+            "sourceColumn": "label_was_corrected",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "fraud_volume_lakh",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "double",
+            "formatString": "#,##0.000",
+            "lineageTag": "44c2b7e3-27bc-4e35-9982-3f77d38f8c8f",
+            "sourceColumn": "fraud_volume_lakh",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "fraud_volume_lakh_exact",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "e4f2bd1e-9eef-4af1-a56c-61859d95a31b",
+            "sourceColumn": "fraud_volume_lakh_exact",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "fraud_value_crore",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "double",
+            "formatString": "#,##0.00",
+            "lineageTag": "ae8ca127-63bc-4a5d-b418-086a5d447437",
+            "sourceColumn": "fraud_value_crore",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "fraud_value_crore_exact",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "13879eeb-7a86-48c0-9758-bde005560b1f",
+            "sourceColumn": "fraud_value_crore_exact",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "one_in_x_fraudulent",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "double",
+            "formatString": "#,##0.00",
+            "lineageTag": "11eb9dca-75c6-4a9b-b9ce-05e656b0f766",
+            "sourceColumn": "one_in_x_fraudulent",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "one_in_x_exact",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "9b891af6-d22e-45c1-a482-bffe77d0b8aa",
+            "sourceColumn": "one_in_x_exact",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "fts_raw",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "9fd171eb-f34e-4f4b-a41f-dc66a14d0c11",
+            "sourceColumn": "fts_raw",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "fts_bps",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "double",
+            "formatString": "0.0000",
+            "lineageTag": "758f551e-181b-4ae9-bcc0-d815017e9f77",
+            "sourceColumn": "fts_bps",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "fts_bps_exact",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "85c37388-dae1-47a1-ac3d-04550139e056",
+            "sourceColumn": "fts_bps_exact",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "volume_unit",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "03c0efbb-f4e7-44fa-b677-16f0be7e156d",
+            "sourceColumn": "volume_unit",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "value_unit",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "e392c89c-9b49-4741-a53b-4b3abfb3a336",
+            "sourceColumn": "value_unit",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "fts_unit",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "d722ddca-7dae-4ba6-bac2-15fd6937f629",
+            "sourceColumn": "fts_unit",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "source_part",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "cef14798-432f-4a17-8b4f-836b2e7a1dbb",
+            "sourceColumn": "source_part",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "source_sheet",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "1e2e7f43-fde7-416e-8e50-b317d717f20d",
+            "sourceColumn": "source_sheet",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "source_row",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "d45bd2dd-1b18-4cf8-8dd5-4d4e965bf20f",
+            "sourceColumn": "source_row",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "source_name",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "630ad36c-02f1-4474-9a23-6b19b0e4daf0",
+            "sourceColumn": "source_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "source_file",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "3f0bfc5b-af51-4096-9225-e25c068e9528",
+            "sourceColumn": "source_file",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ProvisionalStatus",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "30fe8cfc-878a-450d-9faa-70f958a535d3",
+            "sourceColumn": "ProvisionalStatus",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "fa5850cf-53e4-40ce-acf1-c7b876486334",
+        "partitions": [
+          {
+            "name": "FactFrauds",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(Text.TrimEnd(DataModelDir, \"\\\") & \"\\v_rbi_latest_frauds.csv\"), [Delimiter=\",\", Columns=25, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {",
+                "        {\"report_release\", type text},",
+                "        {\"is_latest_release\", Int64.Type},",
+                "        {\"is_provisional\", Int64.Type},",
+                "        {\"report_month\", type date},",
+                "        {\"fiscal_year\", type text},",
+                "        {\"raw_month_label\", type text},",
+                "        {\"month_label_corrected\", type text},",
+                "        {\"label_was_corrected\", Int64.Type},",
+                "        {\"fraud_volume_lakh\", type number},",
+                "        {\"fraud_volume_lakh_exact\", type text},",
+                "        {\"fraud_value_crore\", type number},",
+                "        {\"fraud_value_crore_exact\", type text},",
+                "        {\"one_in_x_fraudulent\", type number},",
+                "        {\"one_in_x_exact\", type text},",
+                "        {\"fts_raw\", type text},",
+                "        {\"fts_bps\", type number},",
+                "        {\"fts_bps_exact\", type text},",
+                "        {\"volume_unit\", type text},",
+                "        {\"value_unit\", type text},",
+                "        {\"fts_unit\", type text},",
+                "        {\"source_part\", type text},",
+                "        {\"source_sheet\", type text},",
+                "        {\"source_row\", Int64.Type},",
+                "        {\"source_name\", type text},",
+                "        {\"source_file\", type text}",
+                "    }),",
+                "    AddProvStatus = Table.AddColumn(Typed, \"ProvisionalStatus\", each if [is_provisional] = 1 then \"Provisional (Aug-Oct 2026)\" else \"Finalized\", type text)",
+                "in",
+                "    AddProvStatus"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "FactInfrastructure",
+        "columns": [
+          {
+            "name": "report_release",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "72393a8f-40eb-4771-a156-2d8382114c7d",
+            "sourceColumn": "report_release",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_latest_release",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "c73257d4-87ff-4323-be1c-57a5d992227c",
+            "sourceColumn": "is_latest_release",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_provisional",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "c2af4e60-9935-472f-82eb-9b2d4fead0b8",
+            "sourceColumn": "is_provisional",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "period_type",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "d8d023b6-051e-4dcc-8e96-50fe8f26386b",
+            "sourceColumn": "period_type",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "snapshot_label",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "b99f9ca4-08a9-441d-ad9b-ed8ff0fa7176",
+            "sourceColumn": "snapshot_label",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "snapshot_date",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "yyyy-MM-dd",
+            "lineageTag": "c5c26c6f-141d-499b-b52e-9fa1f1af621d",
+            "sourceColumn": "snapshot_date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "item_code",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "3903643e-72dd-489c-97db-3abf6912aa5d",
+            "sourceColumn": "item_code",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "item_name",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "b738430d-78df-4c84-a9f1-10747027d6a5",
+            "sourceColumn": "item_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "original_label",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "26fbebe6-0348-48fb-bf65-ab0708bccc10",
+            "sourceColumn": "original_label",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_subtotal",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "ea7bfa36-323f-4b3b-9e16-6103b2a68fa9",
+            "sourceColumn": "is_subtotal",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "footnote_flags",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "08040d8d-cc9d-43a1-a6ae-d8b2f3227fa7",
+            "sourceColumn": "footnote_flags",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "footnote_notes",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "f1535906-980f-48f5-95fc-d90b4679b737",
+            "sourceColumn": "footnote_notes",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "infra_count_lakh",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "double",
+            "formatString": "#,##0.00",
+            "lineageTag": "afc528cb-8e7a-4e74-ab16-7c8d0e55135a",
+            "sourceColumn": "infra_count_lakh",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "infra_count_lakh_exact",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "5958cb8a-a21e-4067-95ce-c95fd2bc7276",
+            "sourceColumn": "infra_count_lakh_exact",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "unit",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "97d9a1d9-33a7-4fc6-b517-926994fa31a8",
+            "sourceColumn": "unit",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "source_part",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "b3c2e8fd-2b73-42f3-8d84-6d2befc27322",
+            "sourceColumn": "source_part",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "source_sheet",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "ad8e5ab6-055a-4981-af69-bf57aae414aa",
+            "sourceColumn": "source_sheet",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "source_row",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "2b00aac4-e874-42f9-a1f6-11d13c402d01",
+            "sourceColumn": "source_row",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "source_cell",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "c06c08ad-0ccd-4fcd-a367-fe8fb85599ba",
+            "sourceColumn": "source_cell",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_formula",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "95acbcdb-4213-417a-90de-c2e0b18aba39",
+            "sourceColumn": "is_formula",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "missing_cached_formula",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "f92f62b0-6916-48c3-af71-9826cc5e890c",
+            "sourceColumn": "missing_cached_formula",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "source_name",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "24c75bdb-ad90-4ed2-92e0-cd4226f9549b",
+            "sourceColumn": "source_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "source_file",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "d19fbd60-0d12-411f-a438-a52f7d600b5a",
+            "sourceColumn": "source_file",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ItemHierarchyRole",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "393dd8a0-81c1-4fc2-a3cc-56f44c1cdf1c",
+            "sourceColumn": "ItemHierarchyRole",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "display_item_name",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "b274365a-403a-41f4-9b47-92b49c1f0b7d",
+            "sourceColumn": "display_item_name",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "a48529df-2319-4576-9a2d-77fc35c19050",
+        "partitions": [
+          {
+            "name": "FactInfrastructure",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(Text.TrimEnd(DataModelDir, \"\\\") & \"\\v_rbi_latest_infrastructure.csv\"), [Delimiter=\",\", Columns=23, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {",
+                "        {\"report_release\", type text},",
+                "        {\"is_latest_release\", Int64.Type},",
+                "        {\"is_provisional\", Int64.Type},",
+                "        {\"period_type\", type text},",
+                "        {\"snapshot_label\", type text},",
+                "        {\"snapshot_date\", type date},",
+                "        {\"item_code\", type text},",
+                "        {\"item_name\", type text},",
+                "        {\"original_label\", type text},",
+                "        {\"is_subtotal\", Int64.Type},",
+                "        {\"footnote_flags\", type text},",
+                "        {\"footnote_notes\", type text},",
+                "        {\"infra_count_lakh\", type number},",
+                "        {\"infra_count_lakh_exact\", type text},",
+                "        {\"unit\", type text},",
+                "        {\"source_part\", type text},",
+                "        {\"source_sheet\", type text},",
+                "        {\"source_row\", Int64.Type},",
+                "        {\"source_cell\", type text},",
+                "        {\"is_formula\", Int64.Type},",
+                "        {\"missing_cached_formula\", Int64.Type},",
+                "        {\"source_name\", type text},",
+                "        {\"source_file\", type text}",
+                "    }),",
+                "    AddRole = Table.AddColumn(Typed, \"ItemHierarchyRole\", each if [is_subtotal] = 1 then \"Subtotal (Parent)\" else \"Leaf Item\", type text),",
+                "    AddDisplayName = Table.AddColumn(AddRole, \"display_item_name\", each if [item_code] = \"2.1\" then \"PPI Wallets\" else if [item_code] = \"2.2\" then \"PPI Cards\" else [item_name], type text)",
+                "in",
+                "    AddDisplayName"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "FactNpciUpi",
+        "columns": [
+          {
+            "name": "report_month",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "yyyy-MM-dd",
+            "lineageTag": "11a4e2e0-abfb-4c2d-a2e4-b89b32be1041",
+            "sourceColumn": "report_month",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "fiscal_year",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "27029a3b-f692-4d6c-b351-4bde4097d7c3",
+            "sourceColumn": "fiscal_year",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "original_month_label",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "6c7e99c9-dd0d-4bc4-8354-e82ce7f42974",
+            "sourceColumn": "original_month_label",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "live_banks_count",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "#,##0",
+            "lineageTag": "e90dc0fe-e6ad-4c04-a500-c920af0a4576",
+            "sourceColumn": "live_banks_count",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "volume_mn",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "double",
+            "formatString": "#,##0.00",
+            "lineageTag": "155b4389-50eb-477c-9ab3-3f41f50f4f80",
+            "sourceColumn": "volume_mn",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "volume_mn_exact",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "4f801de9-14c0-4648-a6ab-6b75ac65577d",
+            "sourceColumn": "volume_mn_exact",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "volume_lakh",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "double",
+            "formatString": "#,##0.00",
+            "lineageTag": "e8c5fa38-029b-4432-81e2-e141e7f49b50",
+            "sourceColumn": "volume_lakh",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "volume_lakh_exact",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "a76a4efa-c9ca-4cd6-a65c-04239534ff65",
+            "sourceColumn": "volume_lakh_exact",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "value_crore",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "double",
+            "formatString": "#,##0.00",
+            "lineageTag": "f4943fe2-bc89-4602-a269-ce9ff2227caf",
+            "sourceColumn": "value_crore",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "value_crore_exact",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "ed97f1f2-d7f1-437d-8c9b-a40dff80dcd7",
+            "sourceColumn": "value_crore_exact",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "banks_unit",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "5f5d6f04-10fc-4711-95db-977033f4e48e",
+            "sourceColumn": "banks_unit",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "volume_unit",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "2882858e-bbc2-4845-af33-1a2e53f19fc0",
+            "sourceColumn": "volume_unit",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "value_unit",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "f6ecddaf-93d5-4852-9dff-38a68eedf067",
+            "sourceColumn": "value_unit",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "value_currency_assumed",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "b39d7ef9-e22d-4e4a-b106-01e90b279c67",
+            "sourceColumn": "value_currency_assumed",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "value_unit_note",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "77374bf4-f559-40c4-b0f4-92959152f453",
+            "sourceColumn": "value_unit_note",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "raw_banks_text",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "6f24423a-0676-48c1-800f-7dd58637f19b",
+            "sourceColumn": "raw_banks_text",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "raw_volume_text",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "340cc480-6ea8-479f-bb83-de2bec5841c5",
+            "sourceColumn": "raw_volume_text",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "raw_value_text",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "5c053397-eaad-43d4-b2bf-21fe298e1f33",
+            "sourceColumn": "raw_value_text",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "had_trailing_whitespace",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "f99733e8-f758-4b11-8044-580c35169ebe",
+            "sourceColumn": "had_trailing_whitespace",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "trailing_whitespace_fields",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "ba4c5af7-5925-4204-ba2b-1fd99781827d",
+            "sourceColumn": "trailing_whitespace_fields",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "original_month_header",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "d7d8c861-f167-4e9a-b1b5-d42e69c16057",
+            "sourceColumn": "original_month_header",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "original_banks_header",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "eaaddf56-6ddf-4164-b915-10e3a887826b",
+            "sourceColumn": "original_banks_header",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "original_volume_header",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "04e7d8f6-6bbd-4f50-8575-524f109c4093",
+            "sourceColumn": "original_volume_header",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "original_value_header",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "be1ad743-582e-4174-8d67-37e5b87acf67",
+            "sourceColumn": "original_value_header",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "source_sheet",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "82eb70bb-a684-4949-9897-dbe935d40591",
+            "sourceColumn": "source_sheet",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "source_row",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "f06a6e39-a91c-4cc5-987e-6acc4702f4ce",
+            "sourceColumn": "source_row",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "source_name",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "7beeb71a-e274-495f-ae7d-7cff521d4dca",
+            "sourceColumn": "source_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "source_file",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "96831bfe-e1d8-421e-87cd-9f70290866b1",
+            "sourceColumn": "source_file",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "f0a69bac-696a-42e9-9860-4e50c81ec9fa",
+        "partitions": [
+          {
+            "name": "FactNpciUpi",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(Text.TrimEnd(DataModelDir, \"\\\") & \"\\npci_upi_monthly.csv\"), [Delimiter=\",\", Columns=28, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {",
+                "        {\"report_month\", type date},",
+                "        {\"fiscal_year\", type text},",
+                "        {\"original_month_label\", type text},",
+                "        {\"live_banks_count\", Int64.Type},",
+                "        {\"volume_mn\", type number},",
+                "        {\"volume_mn_exact\", type text},",
+                "        {\"volume_lakh\", type number},",
+                "        {\"volume_lakh_exact\", type text},",
+                "        {\"value_crore\", type number},",
+                "        {\"value_crore_exact\", type text},",
+                "        {\"banks_unit\", type text},",
+                "        {\"volume_unit\", type text},",
+                "        {\"value_unit\", type text},",
+                "        {\"value_currency_assumed\", Int64.Type},",
+                "        {\"value_unit_note\", type text},",
+                "        {\"raw_banks_text\", type text},",
+                "        {\"raw_volume_text\", type text},",
+                "        {\"raw_value_text\", type text},",
+                "        {\"had_trailing_whitespace\", Int64.Type},",
+                "        {\"trailing_whitespace_fields\", type text},",
+                "        {\"original_month_header\", type text},",
+                "        {\"original_banks_header\", type text},",
+                "        {\"original_volume_header\", type text},",
+                "        {\"original_value_header\", type text},",
+                "        {\"source_sheet\", type text},",
+                "        {\"source_row\", Int64.Type},",
+                "        {\"source_name\", type text},",
+                "        {\"source_file\", type text}",
+                "    })",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "FactUpiReconciliation",
+        "columns": [
+          {
+            "name": "report_month",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "yyyy-MM-dd",
+            "lineageTag": "3337917d-0ddf-4cca-8ba4-01223512230e",
+            "sourceColumn": "report_month",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "fiscal_year",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "52f209ae-57ef-42a9-b4d1-cfe0c09a93eb",
+            "sourceColumn": "fiscal_year",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "original_month_label",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "e753753c-30f4-4206-9799-3f80902ebbd2",
+            "sourceColumn": "original_month_label",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "live_banks_count",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "#,##0",
+            "lineageTag": "a745e30b-c608-4928-a72e-da37acd92bd2",
+            "sourceColumn": "live_banks_count",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "npci_volume_mn",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "double",
+            "formatString": "#,##0.00",
+            "lineageTag": "855a765b-21bf-45a6-8082-65ab78800624",
+            "sourceColumn": "npci_volume_mn",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "npci_volume_mn_exact",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "7ca5246f-0043-460d-bd4d-c352cd016193",
+            "sourceColumn": "npci_volume_mn_exact",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "npci_volume_lakh",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "double",
+            "formatString": "#,##0.00",
+            "lineageTag": "fb36d179-dc45-40f3-b346-4eda2d6ddfe6",
+            "sourceColumn": "npci_volume_lakh",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "npci_volume_lakh_exact",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "f1b549e2-6acf-4e29-b362-c53bf2c17dbb",
+            "sourceColumn": "npci_volume_lakh_exact",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "csv_volume_lakh",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "double",
+            "formatString": "#,##0.00",
+            "lineageTag": "8ba9a61a-35c4-4a8f-b19c-126300f39bd3",
+            "sourceColumn": "csv_volume_lakh",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "csv_volume_lakh_exact",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "a37521c7-13bf-4cde-a7e6-f17555151d22",
+            "sourceColumn": "csv_volume_lakh_exact",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "rbi_volume_lakh",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "double",
+            "formatString": "#,##0.00",
+            "lineageTag": "56536d97-6899-4f69-ba2a-3e7b2db9c3da",
+            "sourceColumn": "rbi_volume_lakh",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "rbi_volume_lakh_exact",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "dd2e698d-678c-49f9-876d-67643faf932a",
+            "sourceColumn": "rbi_volume_lakh_exact",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "npci_value_crore",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "double",
+            "formatString": "#,##0.00",
+            "lineageTag": "7ed341b6-bce8-41cc-8613-745e716ba092",
+            "sourceColumn": "npci_value_crore",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "npci_value_crore_exact",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "5295acdd-0f24-44d5-8e0f-ef4c74a3602a",
+            "sourceColumn": "npci_value_crore_exact",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "csv_value_crore",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "double",
+            "formatString": "#,##0.00",
+            "lineageTag": "ffb61249-bd01-433d-9f0f-7f9ed0f476ad",
+            "sourceColumn": "csv_value_crore",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "csv_value_crore_exact",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "cf549016-d16a-4a33-a49f-4d4e8e54a897",
+            "sourceColumn": "csv_value_crore_exact",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "rbi_value_crore",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "double",
+            "formatString": "#,##0.00",
+            "lineageTag": "1113c3dc-a846-48ab-a0cb-a9fa1797d9cf",
+            "sourceColumn": "rbi_value_crore",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "rbi_value_crore_exact",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "ac5a14ca-2971-4657-91b9-4319224ee1e8",
+            "sourceColumn": "rbi_value_crore_exact",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "npci_minus_csv_vol_lakh",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "double",
+            "formatString": "#,##0.0000",
+            "lineageTag": "ac3da4ff-bc75-439f-8439-be77666d50bb",
+            "sourceColumn": "npci_minus_csv_vol_lakh",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "npci_minus_csv_val_crore",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "double",
+            "formatString": "#,##0.0000",
+            "lineageTag": "d13b6705-50f8-4acf-9034-f99e7fb69e8c",
+            "sourceColumn": "npci_minus_csv_val_crore",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "npci_minus_rbi_vol_lakh",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "double",
+            "formatString": "#,##0.0000",
+            "lineageTag": "a43e9229-5b94-45fd-8b00-4d08fab590f4",
+            "sourceColumn": "npci_minus_rbi_vol_lakh",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "npci_minus_rbi_val_crore",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "double",
+            "formatString": "#,##0.0000",
+            "lineageTag": "3d1273ee-0c90-4f58-8295-b8e201724e04",
+            "sourceColumn": "npci_minus_rbi_val_crore",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "rbi_report_release",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "09d7a2f9-8cff-4f99-a3a2-ac68814d755f",
+            "sourceColumn": "rbi_report_release",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "npci_value_unit",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "2a3002b7-bd7e-40c7-b239-795b137953c2",
+            "sourceColumn": "npci_value_unit",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "value_currency_assumed",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "86dae974-1cc6-4f13-90ff-8ada06863643",
+            "sourceColumn": "value_currency_assumed",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "value_unit_note",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "6c10c2fe-43ee-4be8-8315-f37c6b97d43d",
+            "sourceColumn": "value_unit_note",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "4b422702-8cef-4ba5-9c49-de09dc3b0089",
+        "partitions": [
+          {
+            "name": "FactUpiReconciliation",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(Text.TrimEnd(DataModelDir, \"\\\") & \"\\v_upi_source_reconciliation.csv\"), [Delimiter=\",\", Columns=26, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {",
+                "        {\"report_month\", type date},",
+                "        {\"fiscal_year\", type text},",
+                "        {\"original_month_label\", type text},",
+                "        {\"live_banks_count\", Int64.Type},",
+                "        {\"npci_volume_mn\", type number},",
+                "        {\"npci_volume_mn_exact\", type text},",
+                "        {\"npci_volume_lakh\", type number},",
+                "        {\"npci_volume_lakh_exact\", type text},",
+                "        {\"csv_volume_lakh\", type number},",
+                "        {\"csv_volume_lakh_exact\", type text},",
+                "        {\"rbi_volume_lakh\", type number},",
+                "        {\"rbi_volume_lakh_exact\", type text},",
+                "        {\"npci_value_crore\", type number},",
+                "        {\"npci_value_crore_exact\", type text},",
+                "        {\"csv_value_crore\", type number},",
+                "        {\"csv_value_crore_exact\", type text},",
+                "        {\"rbi_value_crore\", type number},",
+                "        {\"rbi_value_crore_exact\", type text},",
+                "        {\"npci_minus_csv_vol_lakh\", type number},",
+                "        {\"npci_minus_csv_val_crore\", type number},",
+                "        {\"npci_minus_rbi_vol_lakh\", type number},",
+                "        {\"npci_minus_rbi_val_crore\", type number},",
+                "        {\"rbi_report_release\", type text},",
+                "        {\"npci_value_unit\", type text},",
+                "        {\"value_currency_assumed\", Int64.Type},",
+                "        {\"value_unit_note\", type text}",
+                "    })",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "RefRbiFyPaymentSystems",
+        "columns": [
+          {
+            "name": "report_release",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "479296c7-42c3-407d-89c3-7509779f6978",
+            "sourceColumn": "report_release",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_latest_release",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "45e0a006-c02a-4397-9616-20e81d829557",
+            "sourceColumn": "is_latest_release",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_provisional",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "3d03c0a1-a533-4a10-93c8-1fa8deef0f3a",
+            "sourceColumn": "is_provisional",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "period_type",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "e5f20fa7-0f42-4e07-b3aa-8dda8686e466",
+            "sourceColumn": "period_type",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "period_label",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "a0f8da2e-b1d7-4a81-8cd8-37911c3de2b8",
+            "sourceColumn": "period_label",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "fiscal_year",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "8500e47a-24a9-4cfd-b90b-2d6303655889",
+            "sourceColumn": "fiscal_year",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "section",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "4f83d956-0e62-45ce-9580-d968f7cecc6e",
+            "sourceColumn": "section",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "subsection",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "90ec62eb-ba6b-451c-b8c3-6d5f0a79cc52",
+            "sourceColumn": "subsection",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "item_code",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "c171aa69-de65-4dab-9c23-8d5815c11be2",
+            "sourceColumn": "item_code",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "item_name",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "4eb0f3f3-89ff-4851-8934-8eaa09385a6c",
+            "sourceColumn": "item_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "original_label",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "b1e70596-5b69-48cc-bf2f-9afe11b1c9c7",
+            "sourceColumn": "original_label",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_subtotal",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "3d722ad7-d1c1-43a1-9bc7-e7cb77c7e2bf",
+            "sourceColumn": "is_subtotal",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_subset",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "abd87734-c8d6-468c-9565-409e1394faf7",
+            "sourceColumn": "is_subset",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "volume_lakh",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "double",
+            "formatString": "#,##0.00",
+            "lineageTag": "ccc7a1a0-ef81-4706-9fda-836c2b40ef95",
+            "sourceColumn": "volume_lakh",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "volume_lakh_exact",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "ced99ec9-9bd0-4297-af28-0f73ce2a1c92",
+            "sourceColumn": "volume_lakh_exact",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "value_crore",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "double",
+            "formatString": "#,##0.00",
+            "lineageTag": "c1a8a71a-07d2-408f-8405-1e7cdd0e6b89",
+            "sourceColumn": "value_crore",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "value_crore_exact",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "0dc0df9e-c4c6-4bb9-863e-bce43b7f44e5",
+            "sourceColumn": "value_crore_exact",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "source_part",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "427a6901-92d0-4e82-a97b-2ec5258962bc",
+            "sourceColumn": "source_part",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "source_file",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "8d56e019-b5a8-48d5-8e2e-69b256c80562",
+            "sourceColumn": "source_file",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "13ae5a6a-a9d9-4c28-84ee-70c6d6abcf2e",
+        "partitions": [
+          {
+            "name": "RefRbiFyPaymentSystems",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(Text.TrimEnd(DataModelDir, \"\\\") & \"\\v_rbi_latest_payment_systems.csv\"), [Delimiter=\",\", Columns=32, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    FiscalOnly = Table.SelectRows(Promoted, each [period_type] = \"fiscal_year\"),",
+                "    Selected = Table.SelectColumns(FiscalOnly, {",
+                "        \"report_release\", \"is_latest_release\", \"is_provisional\", \"period_type\", \"period_label\",",
+                "        \"fiscal_year\", \"section\", \"subsection\", \"item_code\", \"item_name\", \"original_label\",",
+                "        \"is_subtotal\", \"is_subset\", \"volume_lakh\", \"volume_lakh_exact\", \"value_crore\",",
+                "        \"value_crore_exact\", \"source_part\", \"source_file\"",
+                "    }),",
+                "    Typed = Table.TransformColumnTypes(Selected, {",
+                "        {\"report_release\", type text},",
+                "        {\"is_latest_release\", Int64.Type},",
+                "        {\"is_provisional\", Int64.Type},",
+                "        {\"period_type\", type text},",
+                "        {\"period_label\", type text},",
+                "        {\"fiscal_year\", type text},",
+                "        {\"section\", type text},",
+                "        {\"subsection\", type text},",
+                "        {\"item_code\", type text},",
+                "        {\"item_name\", type text},",
+                "        {\"original_label\", type text},",
+                "        {\"is_subtotal\", Int64.Type},",
+                "        {\"is_subset\", Int64.Type},",
+                "        {\"volume_lakh\", type number},",
+                "        {\"volume_lakh_exact\", type text},",
+                "        {\"value_crore\", type number},",
+                "        {\"value_crore_exact\", type text},",
+                "        {\"source_part\", type text},",
+                "        {\"source_file\", type text}",
+                "    })",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "_Measures",
+        "columns": [
+          {
+            "name": "_Placeholder",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataType": "string",
+            "isHidden": true,
+            "lineageTag": "0b16abb1-8269-4125-990c-e65f4f3b17e0",
+            "sourceColumn": "_Placeholder",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "7538660e-7995-4304-beeb-a2aa3c648540",
+        "measures": [
+          {
+            "name": "Total Payments Volume (Lakh)",
+            "description": "Official TOTAL_PAYMENTS (B.1..B.6) volume in lakh txns; excludes CCIL (A.1).",
+            "displayFolder": "01 Executive & Payments",
+            "expression": "CALCULATE(SUM(FactMonthlyPayments[volume_lakh]), DimMetric[metric_code] = \"total_payments\")",
+            "formatString": "#,##0.00",
+            "lineageTag": "369112ff-f302-4521-8618-a65bad71d84f"
+          },
+          {
+            "name": "Total Payments Value (Cr)",
+            "description": "Official TOTAL_PAYMENTS (B.1..B.6) value in INR crore; excludes CCIL (A.1).",
+            "displayFolder": "01 Executive & Payments",
+            "expression": "CALCULATE(SUM(FactMonthlyPayments[value_crore]), DimMetric[metric_code] = \"total_payments\")",
+            "formatString": "₹#,##0.00",
+            "lineageTag": "7365f635-9176-4d25-8418-24c56da103ae"
+          },
+          {
+            "name": "Total Digital Payments Volume (Lakh)",
+            "displayFolder": "01 Executive & Payments",
+            "expression": "CALCULATE(SUM(FactMonthlyPayments[volume_lakh]), DimMetric[metric_code] = \"total_digital_payments\")",
+            "formatString": "#,##0.00",
+            "lineageTag": "c624ba6f-7f7f-4d00-be4c-25d1a4c6aae4"
+          },
+          {
+            "name": "Total Digital Payments Value (Cr)",
+            "displayFolder": "01 Executive & Payments",
+            "expression": "CALCULATE(SUM(FactMonthlyPayments[value_crore]), DimMetric[metric_code] = \"total_digital_payments\")",
+            "formatString": "₹#,##0.00",
+            "lineageTag": "40428077-7b27-43ae-9482-ded9ea708e11"
+          },
+          {
+            "name": "Total Retail Payments Volume (Lakh)",
+            "displayFolder": "01 Executive & Payments",
+            "expression": "CALCULATE(SUM(FactMonthlyPayments[volume_lakh]), DimMetric[metric_code] = \"total_retail_payments\")",
+            "formatString": "#,##0.00",
+            "lineageTag": "ecaa483e-1285-4084-993f-94cd508d6c60"
+          },
+          {
+            "name": "Total Retail Payments Value (Cr)",
+            "displayFolder": "01 Executive & Payments",
+            "expression": "CALCULATE(SUM(FactMonthlyPayments[value_crore]), DimMetric[metric_code] = \"total_retail_payments\")",
+            "formatString": "₹#,##0.00",
+            "lineageTag": "04d2f058-b759-46b5-a316-fa60493d757d"
+          },
+          {
+            "name": "CCIL Volume (Lakh)",
+            "description": "Isolated CCIL (A.1) clearing volume; never added into TOTAL_PAYMENTS.",
+            "displayFolder": "01 Executive & Payments",
+            "expression": "CALCULATE(SUM(FactMonthlyPayments[volume_lakh]), DimMetric[metric_code] = \"ccil_operated_systems_all\")",
+            "formatString": "#,##0.00",
+            "lineageTag": "74e19c39-8c7a-4c81-b343-ce756694c267"
+          },
+          {
+            "name": "CCIL Value (Cr)",
+            "description": "Isolated CCIL (A.1) clearing value; never added into TOTAL_PAYMENTS.",
+            "displayFolder": "01 Executive & Payments",
+            "expression": "CALCULATE(SUM(FactMonthlyPayments[value_crore]), DimMetric[metric_code] = \"ccil_operated_systems_all\")",
+            "formatString": "₹#,##0.00",
+            "lineageTag": "6d9a44dd-428f-427c-9d9b-7298a86e603a"
+          },
+          {
+            "name": "Latest Month Total Payments Volume (Lakh)",
+            "displayFolder": "01 Executive & Payments",
+            "expression": "VAR _MaxDate = MAX(FactMonthlyPayments[report_month]) RETURN CALCULATE([Total Payments Volume (Lakh)], DimDate[Date] = _MaxDate)",
+            "formatString": "#,##0.00",
+            "lineageTag": "27f99f2c-599d-4be6-87bb-810a3d8c374b"
+          },
+          {
+            "name": "Latest Month Total Payments Value (Cr)",
+            "displayFolder": "01 Executive & Payments",
+            "expression": "VAR _MaxDate = MAX(FactMonthlyPayments[report_month]) RETURN CALCULATE([Total Payments Value (Cr)], DimDate[Date] = _MaxDate)",
+            "formatString": "₹#,##0.00",
+            "lineageTag": "3fc3a692-cfa1-403f-9848-540166a5597d"
+          },
+          {
+            "name": "Latest Month UPI Volume (Lakh)",
+            "displayFolder": "01 Executive & Payments",
+            "expression": "VAR _MaxDate = MAX(FactMonthlyPayments[report_month]) RETURN CALCULATE([UPI Volume (Lakh)], DimDate[Date] = _MaxDate)",
+            "formatString": "#,##0.00",
+            "lineageTag": "9ca5adb0-3b2d-4dd1-b3d7-564bfee5ea57"
+          },
+          {
+            "name": "Latest Month UPI Value (Cr)",
+            "displayFolder": "01 Executive & Payments",
+            "expression": "VAR _MaxDate = MAX(FactMonthlyPayments[report_month]) RETURN CALCULATE([UPI Value (Cr)], DimDate[Date] = _MaxDate)",
+            "formatString": "₹#,##0.00",
+            "lineageTag": "cd4b2135-e468-41b9-b3b1-6759fc22c7c8"
+          },
+          {
+            "name": "Latest Month UPI Share of Total Volume %",
+            "displayFolder": "01 Executive & Payments",
+            "expression": "VAR _MaxDate = MAX(FactMonthlyPayments[report_month]) RETURN CALCULATE([UPI Share of Total Volume %], DimDate[Date] = _MaxDate)",
+            "formatString": "0.00%",
+            "lineageTag": "9ea78b17-83ba-425f-bf36-0a6773157a2b"
+          },
+          {
+            "name": "Total Payments Volume YoY %",
+            "description": "Same-month matched YoY %; never compares unequal partial/full fiscal years.",
+            "displayFolder": "01 Executive & Payments",
+            "expression": "VAR _Pairs = FILTER(VALUES(DimDate[MonthStart]), VAR _M = DimDate[MonthStart] RETURN NOT ISBLANK(CALCULATE([Total Payments Volume (Lakh)], DimDate[Date] = _M)) && NOT ISBLANK(CALCULATE([Total Payments Volume (Lakh)], DimDate[Date] = EDATE(_M, -12)))) VAR _Curr = SUMX(_Pairs, VAR _M = DimDate[MonthStart] RETURN CALCULATE([Total Payments Volume (Lakh)], DimDate[Date] = _M)) VAR _Prev = SUMX(_Pairs, VAR _M = DimDate[MonthStart] RETURN CALCULATE([Total Payments Volume (Lakh)], DimDate[Date] = EDATE(_M, -12))) RETURN IF(COUNTROWS(_Pairs) > 0 && _Prev > 0, DIVIDE(_Curr - _Prev, _Prev), BLANK())",
+            "formatString": "0.00%",
+            "lineageTag": "43b276fb-e1be-4e0d-855f-da4296e6641d"
+          },
+          {
+            "name": "Total Payments Value YoY %",
+            "description": "Same-month matched YoY %; never compares unequal partial/full fiscal years.",
+            "displayFolder": "01 Executive & Payments",
+            "expression": "VAR _Pairs = FILTER(VALUES(DimDate[MonthStart]), VAR _M = DimDate[MonthStart] RETURN NOT ISBLANK(CALCULATE([Total Payments Value (Cr)], DimDate[Date] = _M)) && NOT ISBLANK(CALCULATE([Total Payments Value (Cr)], DimDate[Date] = EDATE(_M, -12)))) VAR _Curr = SUMX(_Pairs, VAR _M = DimDate[MonthStart] RETURN CALCULATE([Total Payments Value (Cr)], DimDate[Date] = _M)) VAR _Prev = SUMX(_Pairs, VAR _M = DimDate[MonthStart] RETURN CALCULATE([Total Payments Value (Cr)], DimDate[Date] = EDATE(_M, -12))) RETURN IF(COUNTROWS(_Pairs) > 0 && _Prev > 0, DIVIDE(_Curr - _Prev, _Prev), BLANK())",
+            "formatString": "0.00%",
+            "lineageTag": "119253ab-e77e-49c2-8861-11cfc595b509"
+          },
+          {
+            "name": "Mode Volume (Lakh) Safe",
+            "description": "Uses strictly the 20 non-overlapping Part I B.* leaf instruments when unfiltered; guards against CCIL, Part II overlaps, subsets, subtotals, and aliases.",
+            "displayFolder": "02 Payment Modes",
+            "expression": "IF(HASONEVALUE(DimMetric[metric_code]), SUM(FactMonthlyPayments[volume_lakh]), CALCULATE(SUM(FactMonthlyPayments[volume_lakh]), DimMetric[is_total_payments_leaf] = TRUE()))",
+            "formatString": "#,##0.00",
+            "lineageTag": "dea2902d-f645-4140-a664-ff0fe168315f"
+          },
+          {
+            "name": "Mode Value (Cr) Safe",
+            "description": "Uses strictly the 20 non-overlapping Part I B.* leaf instruments when unfiltered.",
+            "displayFolder": "02 Payment Modes",
+            "expression": "IF(HASONEVALUE(DimMetric[metric_code]), SUM(FactMonthlyPayments[value_crore]), CALCULATE(SUM(FactMonthlyPayments[value_crore]), DimMetric[is_total_payments_leaf] = TRUE()))",
+            "formatString": "₹#,##0.00",
+            "lineageTag": "18f9a94e-8730-4c72-ac5f-a0e7601835f0"
+          },
+          {
+            "name": "Total Payments Leaf Volume (Lakh)",
+            "description": "Strictly non-overlapping 20 Part I B.* leaf instruments even at category grain.",
+            "displayFolder": "02 Payment Modes",
+            "expression": "CALCULATE(SUM(FactMonthlyPayments[volume_lakh]), DimMetric[is_total_payments_leaf] = TRUE())",
+            "formatString": "#,##0.00",
+            "lineageTag": "c897a306-a69d-4bd7-bbcd-2580d693ede0"
+          },
+          {
+            "name": "Part I Leaf Volume (Lakh)",
+            "description": "Part I non-subtotal, non-subset, non-alias leaf instruments (including CCIL leaves).",
+            "displayFolder": "02 Payment Modes",
+            "expression": "CALCULATE(SUM(FactMonthlyPayments[volume_lakh]), DimMetric[is_part1_leaf] = TRUE())",
+            "formatString": "#,##0.00",
+            "lineageTag": "eb47d04f-818a-402f-a59c-90ec2a4077fc"
+          },
+          {
+            "name": "Part I Leaf Value (Cr)",
+            "description": "Part I non-subtotal, non-subset, non-alias leaf instruments (including CCIL leaves).",
+            "displayFolder": "02 Payment Modes",
+            "expression": "CALCULATE(SUM(FactMonthlyPayments[value_crore]), DimMetric[is_part1_leaf] = TRUE())",
+            "formatString": "₹#,##0.00",
+            "lineageTag": "b2f930c8-d879-49f9-b92e-460b289f0be7"
+          },
+          {
+            "name": "Part I Leaf Ticket Size (INR)",
+            "displayFolder": "02 Payment Modes",
+            "expression": "VAR _V = [Part I Leaf Volume (Lakh)] VAR _Val = [Part I Leaf Value (Cr)] RETURN IF(_V > 0, DIVIDE(_Val * 100, _V), BLANK())",
+            "formatString": "₹#,##0.00",
+            "lineageTag": "479b668b-57af-478c-9ac9-ef3d22cb913f"
+          },
+          {
+            "name": "Mode Volume YoY %",
+            "description": "Same-month matched YoY %.",
+            "displayFolder": "02 Payment Modes",
+            "expression": "VAR _Pairs = FILTER(VALUES(DimDate[MonthStart]), VAR _M = DimDate[MonthStart] RETURN NOT ISBLANK(CALCULATE([Mode Volume (Lakh) Safe], DimDate[Date] = _M)) && NOT ISBLANK(CALCULATE([Mode Volume (Lakh) Safe], DimDate[Date] = EDATE(_M, -12)))) VAR _Curr = SUMX(_Pairs, VAR _M = DimDate[MonthStart] RETURN CALCULATE([Mode Volume (Lakh) Safe], DimDate[Date] = _M)) VAR _Prev = SUMX(_Pairs, VAR _M = DimDate[MonthStart] RETURN CALCULATE([Mode Volume (Lakh) Safe], DimDate[Date] = EDATE(_M, -12))) RETURN IF(COUNTROWS(_Pairs) > 0 && _Prev > 0, DIVIDE(_Curr - _Prev, _Prev), BLANK())",
+            "formatString": "0.00%",
+            "lineageTag": "de2b9e3d-2be3-4133-b531-39a94ed2ab01"
+          },
+          {
+            "name": "Mode Value YoY %",
+            "description": "Same-month matched YoY %.",
+            "displayFolder": "02 Payment Modes",
+            "expression": "VAR _Pairs = FILTER(VALUES(DimDate[MonthStart]), VAR _M = DimDate[MonthStart] RETURN NOT ISBLANK(CALCULATE([Mode Value (Cr) Safe], DimDate[Date] = _M)) && NOT ISBLANK(CALCULATE([Mode Value (Cr) Safe], DimDate[Date] = EDATE(_M, -12)))) VAR _Curr = SUMX(_Pairs, VAR _M = DimDate[MonthStart] RETURN CALCULATE([Mode Value (Cr) Safe], DimDate[Date] = _M)) VAR _Prev = SUMX(_Pairs, VAR _M = DimDate[MonthStart] RETURN CALCULATE([Mode Value (Cr) Safe], DimDate[Date] = EDATE(_M, -12))) RETURN IF(COUNTROWS(_Pairs) > 0 && _Prev > 0, DIVIDE(_Curr - _Prev, _Prev), BLANK())",
+            "formatString": "0.00%",
+            "lineageTag": "2e784580-3aaf-4d19-a08e-96f7a130b9cf"
+          },
+          {
+            "name": "Average Ticket Size (INR)",
+            "displayFolder": "02 Payment Modes",
+            "expression": "VAR _Vol = SUM(FactMonthlyPayments[volume_lakh]) VAR _Val = SUM(FactMonthlyPayments[value_crore]) RETURN IF(HASONEVALUE(DimMetric[metric_code]) && _Vol > 0, DIVIDE(_Val * 100, _Vol), BLANK())",
+            "formatString": "₹#,##0.00",
+            "lineageTag": "3ba80a24-4eae-4836-9338-8ef10408953a"
+          },
+          {
+            "name": "Ecosystem Ticket Size (INR)",
+            "description": "Uses safe non-overlapping basket when unfiltered or single metric when filtered.",
+            "displayFolder": "02 Payment Modes",
+            "expression": "VAR _Vol = [Mode Volume (Lakh) Safe] VAR _Val = [Mode Value (Cr) Safe] RETURN IF(_Vol > 0, DIVIDE(_Val * 100, _Vol), BLANK())",
+            "formatString": "₹#,##0.00",
+            "lineageTag": "ec5a3d17-2bf0-49cc-ab14-d4b1a7421037"
+          },
+          {
+            "name": "CTS Paper Volume (Lakh)",
+            "displayFolder": "02 Payment Modes",
+            "expression": "CALCULATE(SUM(FactMonthlyPayments[volume_lakh]), DimMetric[metric_code] = \"cts_cheques\")",
+            "formatString": "#,##0.00",
+            "lineageTag": "6074cd6c-ce41-42ed-a629-d048a19821ca"
+          },
+          {
+            "name": "CTS Paper Share of Total Volume %",
+            "displayFolder": "02 Payment Modes",
+            "expression": "DIVIDE([CTS Paper Volume (Lakh)], [Total Payments Volume (Lakh)])",
+            "formatString": "0.00%",
+            "lineageTag": "9b8426a9-4e87-4ab4-a8ae-9ed36a8580c5"
+          },
+          {
+            "name": "Legacy ECS Volume (Lakh)",
+            "description": "Legacy CSV-only ECS Credit/Debit terminating July 2026; BLANK after July 2026.",
+            "displayFolder": "02 Payment Modes",
+            "expression": "CALCULATE(SUM(FactMonthlyPayments[volume_lakh]), DimMetric[has_rbi_equivalent] = 0)",
+            "formatString": "#,##0.00",
+            "lineageTag": "2e6b6786-11bd-4535-90ec-bb78f310bdc6"
+          },
+          {
+            "name": "PPI Observed or Derived Volume Indicator (Lakh)",
+            "description": "Isolated reference measure exposing derived Sept 2023 PPI volume (6,143.16238 lakh) without altering observed NULLs.",
+            "displayFolder": "02 Payment Modes",
+            "expression": "IF(MAX(FactMonthlyPayments[is_derived_value]) = 1, MAX(FactMonthlyPayments[derived_volume_lakh]), SUM(FactMonthlyPayments[volume_lakh]))",
+            "formatString": "#,##0.00",
+            "lineageTag": "cb1e022c-ec6f-4e79-883e-460b27a7e2a7"
+          },
+          {
+            "name": "UPI Volume (Lakh)",
+            "displayFolder": "03 UPI & NPCI",
+            "expression": "CALCULATE(SUM(FactMonthlyPayments[volume_lakh]), DimMetric[metric_code] = \"upi\")",
+            "formatString": "#,##0.00",
+            "lineageTag": "b3a1b9d7-23e2-460f-9829-bd07a319d76e"
+          },
+          {
+            "name": "UPI Value (Cr)",
+            "displayFolder": "03 UPI & NPCI",
+            "expression": "CALCULATE(SUM(FactMonthlyPayments[value_crore]), DimMetric[metric_code] = \"upi\")",
+            "formatString": "₹#,##0.00",
+            "lineageTag": "d9d7b5c6-1d64-4b7a-87eb-6cd6e758952f"
+          },
+          {
+            "name": "UPI Share of Total Volume %",
+            "displayFolder": "03 UPI & NPCI",
+            "expression": "DIVIDE([UPI Volume (Lakh)], [Total Payments Volume (Lakh)])",
+            "formatString": "0.00%",
+            "lineageTag": "61ec2066-e5bd-44be-bbed-7ff3bbfdb17c"
+          },
+          {
+            "name": "UPI Share of Total Value %",
+            "displayFolder": "03 UPI & NPCI",
+            "expression": "DIVIDE([UPI Value (Cr)], [Total Payments Value (Cr)])",
+            "formatString": "0.00%",
+            "lineageTag": "3fa50726-364a-4361-b605-15f98558d640"
+          },
+          {
+            "name": "UPI Avg Ticket Size (INR)",
+            "displayFolder": "03 UPI & NPCI",
+            "expression": "DIVIDE([UPI Value (Cr)] * 100, [UPI Volume (Lakh)])",
+            "formatString": "₹#,##0.00",
+            "lineageTag": "ae5e58dd-f67e-438d-8af6-35f5c21e5f19"
+          },
+          {
+            "name": "Latest Month UPI Avg Ticket Size (INR)",
+            "displayFolder": "03 UPI & NPCI",
+            "expression": "VAR _MaxDate = MAX(FactMonthlyPayments[report_month]) RETURN CALCULATE([UPI Avg Ticket Size (INR)], DimDate[Date] = _MaxDate)",
+            "formatString": "₹#,##0.00",
+            "lineageTag": "7827b121-a856-4084-b065-a68337d29f37"
+          },
+          {
+            "name": "NPCI UPI Volume (Mn)",
+            "displayFolder": "03 UPI & NPCI",
+            "expression": "SUM(FactNpciUpi[volume_mn])",
+            "formatString": "#,##0.00",
+            "lineageTag": "6faeaeed-9e86-409d-8e0e-46fee2cb3293"
+          },
+          {
+            "name": "NPCI UPI Value (Cr, Assumed)",
+            "description": "NPCI workbook assumes INR crore (value_currency_assumed = 1).",
+            "displayFolder": "03 UPI & NPCI",
+            "expression": "SUM(FactNpciUpi[value_crore])",
+            "formatString": "₹#,##0.00",
+            "lineageTag": "cc600efc-ffc3-4a48-af15-a59c901042b7"
+          },
+          {
+            "name": "NPCI Avg Ticket Size (INR)",
+            "displayFolder": "03 UPI & NPCI",
+            "expression": "DIVIDE([NPCI UPI Value (Cr, Assumed)] * 100, [NPCI UPI Volume (Mn)] * 10)",
+            "formatString": "₹#,##0.00",
+            "lineageTag": "5c570317-fea0-4281-b339-530f7085382a"
+          },
+          {
+            "name": "NPCI Live Banks (Peak / Latest)",
+            "description": "Non-additive bank count; never summed across months.",
+            "displayFolder": "03 UPI & NPCI",
+            "expression": "MAX(FactNpciUpi[live_banks_count])",
+            "formatString": "#,##0",
+            "lineageTag": "5ef95603-5633-45d7-9fbe-e06740fcf59a"
+          },
+          {
+            "name": "NPCI vs CSV Volume Diff (Lakh)",
+            "displayFolder": "03 UPI & NPCI",
+            "expression": "SUM(FactUpiReconciliation[npci_minus_csv_vol_lakh])",
+            "formatString": "#,##0.0000",
+            "lineageTag": "429856b1-e515-4686-a7c9-da7dd6ce97cc"
+          },
+          {
+            "name": "NPCI vs RBI Value Diff (Cr)",
+            "displayFolder": "03 UPI & NPCI",
+            "expression": "SUM(FactUpiReconciliation[npci_minus_rbi_val_crore])",
+            "formatString": "#,##0.0000",
+            "lineageTag": "36e526b7-f9ea-4ee3-b40f-c3d0d4db3fe1"
+          },
+          {
+            "name": "Infra Stock at Snapshot (Lakh)",
+            "description": "Point-in-time stock guarded by single snapshot and single item_code.",
+            "displayFolder": "04 Infrastructure",
+            "expression": "IF(HASONEVALUE(DimInfraSnapshot[snapshot_label]) && HASONEVALUE(FactInfrastructure[item_code]), SUM(FactInfrastructure[infra_count_lakh]), BLANK())",
+            "formatString": "#,##0.00",
+            "lineageTag": "77c38178-18e5-4617-9fe2-c8eeb99636bc"
+          },
+          {
+            "name": "Infra Leaf Stock (Lakh)",
+            "description": "Sums only non-subtotal leaf infrastructure items at a single snapshot.",
+            "displayFolder": "04 Infrastructure",
+            "expression": "IF(HASONEVALUE(DimInfraSnapshot[snapshot_label]), CALCULATE(SUM(FactInfrastructure[infra_count_lakh]), FactInfrastructure[is_subtotal] = 0), BLANK())",
+            "formatString": "#,##0.00",
+            "lineageTag": "a3dfd0fb-2f27-4e4d-82dd-1f1e6fdf5efe"
+          },
+          {
+            "name": "Digital Acceptance Leaf Stock (Lakh)",
+            "description": "Leaf stocks for Credit/Debit Cards, PPI Wallets/Cards, and UPI QR.",
+            "displayFolder": "04 Infrastructure",
+            "expression": "IF(HASONEVALUE(DimInfraSnapshot[snapshot_label]), CALCULATE(SUM(FactInfrastructure[infra_count_lakh]), FactInfrastructure[item_code] IN {\"1.1\", \"1.2\", \"2.1\", \"2.2\", \"7\"}), BLANK())",
+            "formatString": "#,##0.00",
+            "lineageTag": "9da88bb9-0edc-4375-aeb9-29a51b19503b"
+          },
+          {
+            "name": "Physical Acceptance Leaf Stock (Lakh)",
+            "description": "Leaf stocks for Bank/White-Label ATMs, Micro ATMs, PoS Terminals, and Bharat QR.",
+            "displayFolder": "04 Infrastructure",
+            "expression": "IF(HASONEVALUE(DimInfraSnapshot[snapshot_label]), CALCULATE(SUM(FactInfrastructure[infra_count_lakh]), FactInfrastructure[item_code] IN {\"3.1\", \"3.2\", \"4\", \"5\", \"6\"}), BLANK())",
+            "formatString": "#,##0.00",
+            "lineageTag": "1dc7d101-28f8-4658-80ce-80a60239c563"
+          },
+          {
+            "name": "UPI QR Stock (Lakh)",
+            "displayFolder": "04 Infrastructure",
+            "expression": "CALCULATE([Infra Stock at Snapshot (Lakh)], FactInfrastructure[item_code] = \"7\")",
+            "formatString": "#,##0.00",
+            "lineageTag": "1f6af467-0535-4374-bae1-a01cfbca14e0"
+          },
+          {
+            "name": "Bharat QR Stock (Lakh)",
+            "displayFolder": "04 Infrastructure",
+            "expression": "CALCULATE([Infra Stock at Snapshot (Lakh)], FactInfrastructure[item_code] = \"6\")",
+            "formatString": "#,##0.00",
+            "lineageTag": "e0fa6aad-5cd7-404c-b65c-b3f8ae7a30ae"
+          },
+          {
+            "name": "PoS Terminal Stock (Lakh)",
+            "displayFolder": "04 Infrastructure",
+            "expression": "CALCULATE([Infra Stock at Snapshot (Lakh)], FactInfrastructure[item_code] = \"5\")",
+            "formatString": "#,##0.00",
+            "lineageTag": "69829341-f3cc-492a-ac66-c6f59b5ba9d2"
+          },
+          {
+            "name": "Total ATM & CRM Stock (Lakh)",
+            "displayFolder": "04 Infrastructure",
+            "expression": "CALCULATE([Infra Stock at Snapshot (Lakh)], FactInfrastructure[item_code] = \"3\")",
+            "formatString": "#,##0.00",
+            "lineageTag": "1467cd46-d995-4fd6-8dad-e07027d716af"
+          },
+          {
+            "name": "Total Cards Stock (Lakh)",
+            "displayFolder": "04 Infrastructure",
+            "expression": "CALCULATE([Infra Stock at Snapshot (Lakh)], FactInfrastructure[item_code] = \"1\")",
+            "formatString": "#,##0.00",
+            "lineageTag": "57dde80c-4403-450e-9a45-803c33312dc8"
+          },
+          {
+            "name": "Credit vs Debit Card Ratio",
+            "displayFolder": "04 Infrastructure",
+            "expression": "VAR _Credit = CALCULATE([Infra Stock at Snapshot (Lakh)], FactInfrastructure[item_code] = \"1.1\") VAR _Debit = CALCULATE([Infra Stock at Snapshot (Lakh)], FactInfrastructure[item_code] = \"1.2\") RETURN DIVIDE(_Credit, _Debit)",
+            "formatString": "0.0000",
+            "lineageTag": "335d57e7-e6aa-4b1d-805e-4c9670416397"
+          },
+          {
+            "name": "Latest UPI QR Stock (Lakh)",
+            "displayFolder": "04 Infrastructure",
+            "expression": "VAR _MaxSnap = MAX(DimInfraSnapshot[snapshot_date]) RETURN CALCULATE([UPI QR Stock (Lakh)], DimInfraSnapshot[snapshot_date] = _MaxSnap)",
+            "formatString": "#,##0.00",
+            "lineageTag": "48f8e8ae-a610-4f95-82bc-c136dd44b3e0"
+          },
+          {
+            "name": "Latest PoS Terminal Stock (Lakh)",
+            "displayFolder": "04 Infrastructure",
+            "expression": "VAR _MaxSnap = MAX(DimInfraSnapshot[snapshot_date]) RETURN CALCULATE([PoS Terminal Stock (Lakh)], DimInfraSnapshot[snapshot_date] = _MaxSnap)",
+            "formatString": "#,##0.00",
+            "lineageTag": "f10f702d-05ee-4849-8e58-39fb9cd1ee3c"
+          },
+          {
+            "name": "Latest ATM & CRM Stock (Lakh)",
+            "displayFolder": "04 Infrastructure",
+            "expression": "VAR _MaxSnap = MAX(DimInfraSnapshot[snapshot_date]) RETURN CALCULATE([Total ATM & CRM Stock (Lakh)], DimInfraSnapshot[snapshot_date] = _MaxSnap)",
+            "formatString": "#,##0.00",
+            "lineageTag": "9de7ec32-3245-41c7-b691-5a4f15e6feeb"
+          },
+          {
+            "name": "Latest Credit vs Debit Card Ratio",
+            "displayFolder": "04 Infrastructure",
+            "expression": "VAR _MaxSnap = MAX(DimInfraSnapshot[snapshot_date]) RETURN CALCULATE([Credit vs Debit Card Ratio], DimInfraSnapshot[snapshot_date] = _MaxSnap)",
+            "formatString": "0.0000",
+            "lineageTag": "0cbc7cf1-63dd-4baf-b0e0-a305aae905f9"
+          },
+          {
+            "name": "Infra Oct 2025 to Oct 2026 YoY %",
+            "displayFolder": "04 Infrastructure",
+            "expression": "VAR _Curr = CALCULATE(SUM(FactInfrastructure[infra_count_lakh]), DimInfraSnapshot[snapshot_date] = DATE(2026, 10, 1)) VAR _Prev = CALCULATE(SUM(FactInfrastructure[infra_count_lakh]), DimInfraSnapshot[snapshot_date] = DATE(2025, 10, 1)) RETURN IF(HASONEVALUE(FactInfrastructure[item_code]) && NOT ISBLANK(_Curr) && NOT ISBLANK(_Prev), DIVIDE(_Curr - _Prev, _Prev), BLANK())",
+            "formatString": "0.00%",
+            "lineageTag": "c25728b5-7fd6-46aa-86e8-7bd22aa96a78"
+          },
+          {
+            "name": "Contextual Monthly UPI Txns per UPI QR",
+            "description": "Contextual stock-to-flow indicator for monthly snapshots only; NOT a direct utilization rate.",
+            "displayFolder": "04 Infrastructure",
+            "expression": "VAR _SnapDate = SELECTEDVALUE(DimInfraSnapshot[snapshot_date]) VAR _PeriodType = SELECTEDVALUE(DimInfraSnapshot[period_type]) VAR _QR = CALCULATE([Infra Stock at Snapshot (Lakh)], FactInfrastructure[item_code] = \"7\") VAR _UpiVol = CALCULATE([UPI Volume (Lakh)], TREATAS({_SnapDate}, DimDate[Date])) RETURN IF(_PeriodType = \"monthly\" && NOT ISBLANK(_QR) && NOT ISBLANK(_UpiVol), DIVIDE(_UpiVol, _QR), BLANK())",
+            "formatString": "0.00",
+            "lineageTag": "ecaddb97-f4fd-4951-bfa5-0e36fc7e465f"
+          },
+          {
+            "name": "Contextual Monthly Card PoS Txns per PoS",
+            "description": "Contextual stock-to-flow indicator for monthly snapshots only; NOT a direct utilization rate.",
+            "displayFolder": "04 Infrastructure",
+            "expression": "VAR _SnapDate = SELECTEDVALUE(DimInfraSnapshot[snapshot_date]) VAR _PeriodType = SELECTEDVALUE(DimInfraSnapshot[period_type]) VAR _PoS = CALCULATE([Infra Stock at Snapshot (Lakh)], FactInfrastructure[item_code] = \"5\") VAR _CardPosVol = CALCULATE(SUM(FactMonthlyPayments[volume_lakh]), DimMetric[metric_code] IN {\"credit_card_pos\", \"debit_card_pos\"}, TREATAS({_SnapDate}, DimDate[Date])) RETURN IF(_PeriodType = \"monthly\" && NOT ISBLANK(_PoS) && NOT ISBLANK(_CardPosVol), DIVIDE(_CardPosVol, _PoS), BLANK())",
+            "formatString": "0.00",
+            "lineageTag": "7d3646b0-b79e-46f3-be9e-f0d72330d0f3"
+          },
+          {
+            "name": "Fraud Cases (Lakh)",
+            "displayFolder": "05 Frauds",
+            "expression": "SUM(FactFrauds[fraud_volume_lakh])",
+            "formatString": "#,##0.000",
+            "lineageTag": "0a8998a5-b61d-44dc-b76c-04e51c45cd87"
+          },
+          {
+            "name": "Fraud Value (Cr)",
+            "displayFolder": "05 Frauds",
+            "expression": "SUM(FactFrauds[fraud_value_crore])",
+            "formatString": "₹#,##0.00",
+            "lineageTag": "e5411022-fb18-4744-9ea6-dc93d5d6ec6a"
+          },
+          {
+            "name": "Latest Month Fraud Cases (Lakh)",
+            "displayFolder": "05 Frauds",
+            "expression": "VAR _MaxM = MAX(FactFrauds[report_month]) RETURN CALCULATE([Fraud Cases (Lakh)], DimDate[Date] = _MaxM)",
+            "formatString": "#,##0.000",
+            "lineageTag": "5b164e62-a759-49a7-819f-fc19d3b956ce"
+          },
+          {
+            "name": "Latest Month Fraud Value (Cr)",
+            "displayFolder": "05 Frauds",
+            "expression": "VAR _MaxM = MAX(FactFrauds[report_month]) RETURN CALCULATE([Fraud Value (Cr)], DimDate[Date] = _MaxM)",
+            "formatString": "₹#,##0.00",
+            "lineageTag": "51cf4795-d54b-40dc-af87-78fb8cbc53d9"
+          },
+          {
+            "name": "Latest One-in-X Fraudulent",
+            "description": "Non-additive frequency ratio evaluated at latest selected month.",
+            "displayFolder": "05 Frauds",
+            "expression": "VAR _MaxM = MAX(FactFrauds[report_month]) RETURN CALCULATE(MAX(FactFrauds[one_in_x_fraudulent]), FactFrauds[report_month] = _MaxM)",
+            "formatString": "#,##0.00",
+            "lineageTag": "86e5c0fd-8fe1-4d93-bbeb-606d05111cf2"
+          },
+          {
+            "name": "Latest FTS (bps)",
+            "description": "Non-additive basis-point intensity evaluated at latest selected month.",
+            "displayFolder": "05 Frauds",
+            "expression": "VAR _MaxM = MAX(FactFrauds[report_month]) RETURN CALCULATE(MAX(FactFrauds[fts_bps]), FactFrauds[report_month] = _MaxM)",
+            "formatString": "0.0000",
+            "lineageTag": "bc0218f8-8c1f-40cb-ad07-6474fa9a13d9"
+          },
+          {
+            "name": "One-in-X Point Value",
+            "description": "Renders single-month frequency ratio cleanly without summing across months.",
+            "displayFolder": "05 Frauds",
+            "expression": "IF(HASONEVALUE(DimDate[MonthStart]), MAX(FactFrauds[one_in_x_fraudulent]), BLANK())",
+            "formatString": "#,##0.00",
+            "lineageTag": "ecc5cfc7-6df6-4758-a98c-47bb2523057c"
+          },
+          {
+            "name": "FTS Point Value (bps)",
+            "description": "Renders single-month FTS intensity cleanly without summing across months.",
+            "displayFolder": "05 Frauds",
+            "expression": "IF(HASONEVALUE(DimDate[MonthStart]), MAX(FactFrauds[fts_bps]), BLANK())",
+            "formatString": "0.0000",
+            "lineageTag": "08d33904-a9ef-4843-8821-d47aa2610107"
+          },
+          {
+            "name": "Fraud Cases YoY %",
+            "description": "Same-month matched YoY %.",
+            "displayFolder": "05 Frauds",
+            "expression": "VAR _Pairs = FILTER(VALUES(DimDate[MonthStart]), VAR _M = DimDate[MonthStart] RETURN NOT ISBLANK(CALCULATE([Fraud Cases (Lakh)], DimDate[Date] = _M)) && NOT ISBLANK(CALCULATE([Fraud Cases (Lakh)], DimDate[Date] = EDATE(_M, -12)))) VAR _Curr = SUMX(_Pairs, VAR _M = DimDate[MonthStart] RETURN CALCULATE([Fraud Cases (Lakh)], DimDate[Date] = _M)) VAR _Prev = SUMX(_Pairs, VAR _M = DimDate[MonthStart] RETURN CALCULATE([Fraud Cases (Lakh)], DimDate[Date] = EDATE(_M, -12))) RETURN IF(COUNTROWS(_Pairs) > 0 && _Prev > 0, DIVIDE(_Curr - _Prev, _Prev), BLANK())",
+            "formatString": "0.00%",
+            "lineageTag": "56a6b6ea-9478-452b-af7c-a6f92017b17e"
+          },
+          {
+            "name": "Fraud Value YoY %",
+            "description": "Same-month matched YoY %.",
+            "displayFolder": "05 Frauds",
+            "expression": "VAR _Pairs = FILTER(VALUES(DimDate[MonthStart]), VAR _M = DimDate[MonthStart] RETURN NOT ISBLANK(CALCULATE([Fraud Value (Cr)], DimDate[Date] = _M)) && NOT ISBLANK(CALCULATE([Fraud Value (Cr)], DimDate[Date] = EDATE(_M, -12)))) VAR _Curr = SUMX(_Pairs, VAR _M = DimDate[MonthStart] RETURN CALCULATE([Fraud Value (Cr)], DimDate[Date] = _M)) VAR _Prev = SUMX(_Pairs, VAR _M = DimDate[MonthStart] RETURN CALCULATE([Fraud Value (Cr)], DimDate[Date] = EDATE(_M, -12))) RETURN IF(COUNTROWS(_Pairs) > 0 && _Prev > 0, DIVIDE(_Curr - _Prev, _Prev), BLANK())",
+            "formatString": "0.00%",
+            "lineageTag": "32db279f-6a2c-4d34-818c-b7bdcf9b5e7d"
+          },
+          {
+            "name": "Provisional Status Label",
+            "displayFolder": "05 Frauds",
+            "expression": "IF(MAX(FactFrauds[is_provisional]) = 1, \"Provisional (RBI Latest Release)\", \"Finalized / Historical\")",
+            "formatString": "@",
+            "lineageTag": "d75b6fae-d240-4225-a182-42bd4f89630e"
+          },
+          {
+            "name": "Ref RBI FY 2025-26 Total Payments Value (Cr)",
+            "description": "Official disconnected FY 2025-26 RBI total from Part I.",
+            "displayFolder": "06 Governance & Parity",
+            "expression": "CALCULATE(SUM(RefRbiFyPaymentSystems[value_crore]), RefRbiFyPaymentSystems[item_code] = \"TOTAL_PAYMENTS\")",
+            "formatString": "₹#,##0.00",
+            "lineageTag": "f6c83d41-803f-4f6d-8d05-18a5c477544d"
+          },
+          {
+            "name": "Provisional Payment Rows",
+            "displayFolder": "06 Governance & Parity",
+            "expression": "CALCULATE(COUNTROWS(FactMonthlyPayments), FactMonthlyPayments[is_provisional] = 1)",
+            "formatString": "#,##0",
+            "lineageTag": "883fde75-39d6-4fef-9e4a-471ac21d1a4a"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "_Measures",
+            "mode": "import",
+            "source": {
+              "expression": "let Source = #table(type table[_Placeholder = text], {}) in Source",
+              "type": "m"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
