@@ -66,11 +66,13 @@ Bharat-Digital-Payments-Analytics/
 │
 ├── data/
 │   ├── raw/                             # Original raw datasets (preserved untouched; gitignored)
-│   ├── processed/                       # 12 normalized UTF-8 CSVs (CSV, RBI Sep/Oct Parts I–V, NPCI)
+│   ├── processed/                       # 12 canonical normalized UTF-8 CSVs (CSV, RBI Sep/Oct Parts I–V, NPCI)
+│   ├── processed_staging/phase12/       # Isolated Phase 12 staging target for ETL verification
 │   └── database/                        # Local SQLite DB build target (bharat_digital_payments.db; gitignored)
 │
 ├── docs/
-│   ├── data_preparation_plan.md         # Phase 5 preparation & governance rules
+│   ├── data_preparation_plan.md         # Phase 5 preparation & governance strategy
+│   ├── etl_canonical_metadata_spec.md   # Phase 12 frozen canonical metadata & serialization contract
 │   ├── sqlite_database_design.md        # Phase 6 relational/precision schema & view blueprint
 │   ├── sql_analysis_plan.md             # Phase 7 23-question SQL analytical plan
 │   ├── python_eda_plan.md               # Phase 8 10-section EDA design
@@ -88,6 +90,11 @@ Bharat-Digital-Payments-Analytics/
 │   └── 06_tier3_analysis.sql            # 6 Tier 3 questions (Q2.2–Q7.3)
 │
 ├── src/
+│   ├── prepare_csv_monthly.py           # Phase 12 reconstructed CSV raw-to-staging ETL
+│   ├── prepare_rbi_psi.py               # Phase 12 reconstructed RBI Sep/Oct 2026 Parts I–V ETL
+│   ├── prepare_npci_upi.py              # Phase 12 reconstructed NPCI UPI Monthly ETL
+│   ├── prepare_all_datasets.py          # Phase 12 orchestrator writing all 12 CSVs to staging
+│   ├── validate_prepared_csvs.py        # Phase 12 read-only validator & byte-parity auditor
 │   ├── build_database.py                # Reproducible SQLite builder from data/processed/ & sql/
 │   ├── validate_database.py             # Post-build DB & raw-hash audit script
 │   ├── export_powerbi_data.py           # Read-only (?mode=ro) SQLite-to-CSV exporter for Power BI
@@ -103,10 +110,11 @@ Bharat-Digital-Payments-Analytics/
 │
 ├── reports/
 │   ├── data_profiling_report.md         # Phase 4 read-only profiling & quality audit
-│   ├── csv_preparation_report.md        # Phase 5 Step 1 validation report
+│   ├── csv_preparation_report.md        # Original Phase 5 Step 1 validation report
 │   ├── rbi_sep2026_preparation_report.md
 │   ├── rbi_oct2026_preparation_report.md
 │   ├── npci_upi_preparation_report.md
+│   ├── etl_reproducibility_report.md    # Phase 12 ETL recovery & 5-way byte-parity audit
 │   ├── tier1_sql_analysis_report.md
 │   ├── tier2_sql_analysis_report.md
 │   ├── tier3_sql_analysis_report.md
@@ -141,9 +149,31 @@ pip install -r requirements.txt
 
 ## 7. Execution & Reproduction Instructions
 
-### What Can Be Reproduced Directly (`data/processed/` Onward)
+### Raw-to-Staging ETL Pipeline (Phase 12 Reconstruction, When `data/raw/` Files Are Present)
 
-Because the `12` cleaned CSV datasets are tracked in `data/processed/`, anyone cloning this repository can rebuild the SQLite database, run SQL and Python EDA, and regenerate Power BI CSV exports:
+Historical Phase 5 extraction scripts were not preserved in `src/`; therefore, **Phase 12** reconstructed a staging-safe raw-to-processed pipeline anchored verbatim to [`docs/etl_canonical_metadata_spec.md`](docs/etl_canonical_metadata_spec.md) (`openpyxl` + Python 3.13 standard library, using the `.venv` environment above) and verified independently in [`reports/etl_reproducibility_report.md`](reports/etl_reproducibility_report.md).
+
+All Phase 12 ETL scripts write strictly to **`data/processed_staging/phase12/`** (never overwriting canonical `data/processed/*.csv` or `data/raw/`, and raising a `ValueError` guard if passed a protected path):
+
+```powershell
+# Generate all 12 staging CSVs from data/raw/ into data/processed_staging/phase12/
+.\.venv\Scripts\python.exe src\prepare_all_datasets.py
+
+# Or regenerate an individual source into staging:
+.\.venv\Scripts\python.exe src\prepare_csv_monthly.py
+.\.venv\Scripts\python.exe src\prepare_rbi_psi.py --release sep2026
+.\.venv\Scripts\python.exe src\prepare_rbi_psi.py --release oct2026
+.\.venv\Scripts\python.exe src\prepare_npci_upi.py
+
+# Validate staging outputs and verify 12/12 byte-level SHA-256 parity against data/processed/
+.\.venv\Scripts\python.exe src\validate_prepared_csvs.py
+```
+
+When reading [`src/validate_prepared_csvs.py`](src/validate_prepared_csvs.py) output, look for `[EXACT]` on all `12` CSV lines, zero `[DIFF]` entries, and `SUMMARY: 7/7 validation checks PASSED, 0 FAILED` (exit code `0`; any parity, schema, key, or hash failure prints `[FAIL]`/`[DIFF]` with the exact file/row/column and exits `1`). Both orchestrated and standalone runs achieve **100% 5-way SHA-256 parity** (`Canonical == Staging == Orch Run 1 == Orch Run 2 == Standalone`) across all `12` files while leaving all `4` raw inputs unchanged.
+
+### Reproducing Downstream Analytics (`data/processed/` Onward)
+
+Because the `12` canonical cleaned CSV datasets are tracked in `data/processed/`, anyone cloning this repository can rebuild the SQLite database, run SQL and Python EDA, and regenerate Power BI CSV exports even without raw source files:
 
 ```powershell
 # 1. Build SQLite database atomically from data/processed/*.csv and sql/01..02
@@ -187,8 +217,8 @@ $env:PBI_TABULAR_DLL = "C:\Program Files\Microsoft Power BI Desktop\bin\Microsof
 
 ### Reproduction Boundaries (Important)
 
-- **Phase 5 Raw-to-Processed ETL Scripts Are Not Included:** No Phase 5 preparation scripts reside in `src/`, and `data/raw/` is excluded from Git via `.gitignore`. Therefore, rebuilding the `12` CSVs in `data/processed/` directly from raw RBI/NPCI workbooks is **not** automated in `src/`; full reproduction of the database and downstream layers starts from `data/processed/` via [`src/build_database.py`](src/build_database.py). Complete raw-to-dashboard automation from scratch is not claimed.
-- **`validate_database.py` Raw Hash Check:** Check `#10` in [`src/validate_database.py`](src/validate_database.py) verifies SHA-256 hashes of the `4` original workbooks under `data/raw/`, which passes only when those raw files are stored locally in `data/raw/`.
+- **Historical Phase 5 vs. Phase 12 ETL Boundaries:** Original Phase 5 scripts were not retained; Phase 12 reconstructed raw-to-staging reproduction for the verified Sep/Oct 2026 RBI, FY 2025–26 NPCI, and `payments-monthly.csv` schemas ([`docs/etl_canonical_metadata_spec.md`](docs/etl_canonical_metadata_spec.md)). Upstream third-party compilation of `payments-monthly.csv` remains external to the repository, and future RBI workbooks containing missing cached Excel formula values intentionally fail loudly (`ValueError`) rather than guessing a zero or blank fallback.
+- **Canonical Protection & Raw File Requirement:** Reconstructed ETL scripts require local copies of the `4` `data/raw/` inputs (gitignored) and write only to staging directories (`data/processed_staging/phase12/`) to keep canonical `data/processed/*.csv` untouched. [`src/validate_database.py`](src/validate_database.py) Check `#10` likewise passes only when those raw files are stored locally.
 - **Configurable TOM DLL Resolution & Offline Portability Note:** [`src/build_pbip_model.ps1`](src/build_pbip_model.ps1) resolves `Microsoft.AnalysisServices.Server.Tabular.dll` via `-TabularDllPath` → `$env:PBI_TABULAR_DLL` → automatic detection across standard Power BI Desktop installation paths and Windows registry keys (failing with an actionable message if absent). Power BI Desktop refresh itself was not re-opened or re-executed after switching `model.bim` to the neutral `DataModelDir` placeholder template.
 - **Pre-Polish Report Generator:** [`src/build_pbip_report.py`](src/build_pbip_report.py) reflects the pre-polish report layout prior to the `9` targeted visual-polish edits applied directly to [`report.json`](powerbi/Bharat_Digital_Payments.Report/report.json). Do not overwrite `report.json` with `build_pbip_report.py` without porting the final polish settings.
 
@@ -327,6 +357,5 @@ Exported at `150 DPI` from [`notebooks/bharat_digital_payments_eda.ipynb`](noteb
 
 ## 16. Future Improvements
 
-- Add modular Phase 5 extraction/cleaning scripts in `src/` so `data/processed/*.csv` can also be regenerated programmatically whenever raw RBI/NPCI workbooks are placed locally in `data/raw/`.
 - Port the final targeted visual-polish settings from `report.json` into `src/build_pbip_report.py` so automated PBIP regeneration stays synchronized with the final dashboard layout.
 - Execute a manual Power BI Desktop `Edit parameters` (`DataModelDir`) + `Refresh` pass when preparing a local cached `.pbip` session or exporting a binary `.pbix` deliverable, and refresh `Aug–Oct 2026` provisional records once finalized annual RBI releases are published.
